@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>PrakLoader | Premium Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="grid-overlay"></div>
+    
+    <div class="container">
+        <nav class="nav-menu">
+            <button class="nav-item active" data-platform="youtube" data-placeholder="Paste a YouTube URL below..." data-color="#ef4444">YouTube</button>
+            <button class="nav-item" data-platform="instagram" data-placeholder="Paste an Instagram Reel or Link..." data-color="#ec4899">Instagram</button>
+            <button class="nav-item" data-platform="facebook" data-placeholder="Paste a Facebook Video Link..." data-color="#3b82f6">Facebook</button>
+            <button class="nav-item" data-platform="twitter" data-placeholder="Paste an X (Twitter) content Link..." data-color="#f8fafc">X (Twitter)</button>
+            <button class="nav-item" data-platform="threads" data-placeholder="Paste a Threads Link..." data-color="#e2e8f0">Threads</button>
+        </nav>
+
+        <header class="header">
+            <h1>PrakLoader</h1>
+            <p id="platform-desc">Paste a YouTube URL below to download high-quality videos and audio.</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="url-input" placeholder="Paste YouTube URL here..." autocomplete="off">
+                <button id="search-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Loading State -->
+        <div id="loading" class="hidden">
+            <div class="spinner-container">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring ring-2"></div>
+                <div class="spinner-ring ring-3"></div>
+            </div>
+            <p>Fetching video details...</p>
+        </div>
+
+            <div id="error-message" class="hidden"></div>
+            
+            <div id="result-card" class="result-card hidden">
+                <div class="thumbnail-wrapper">
+                    <img id="video-thumb" src="" alt="Thumbnail">
+                </div>
+                <div class="video-info">
+                    <h2 id="video-title">Video Title</h2>
+                    <p id="video-author">Channel Name</p>
+                    
+                    <div class="button-group" id="download-buttons">
+                        <!-- Buttons will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Progress Overlay -->
+    <div id="progress-overlay" class="hidden">
+        <div class="progress-card">
+            <h3>Downloading Server-Side...</h3>
+            <p id="progress-text">Preparing your file...</p>
+            <div class="progress-bar-container">
+                <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+            <p class="progress-stats" id="progress-stats">Size: Unknown</p>
+            <button id="cancel-btn" class="cancel-btn hidden">Cancel Download</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
