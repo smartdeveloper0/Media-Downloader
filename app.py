@@ -30,7 +30,7 @@ def get_info():
         'skip_download': True,
         'quiet': True,
         'no_warnings': True,
-        'extractor_args': {'youtube': {'client': ['android']}}
+        'extractor_args': {'youtube': {'player_client': ['web_safari', 'ios']}}
     }
     
     try:
@@ -118,7 +118,7 @@ def download_video(dl_id, original_url, format_id, ext, safe_title):
             'quiet': True,
             'no_warnings': True,
             'progress_hooks': [hook],
-            'extractor_args': {'youtube': {'client': ['android']}}
+            'extractor_args': {'youtube': {'player_client': ['web_safari', 'ios']}}
         }
         
         if ext == 'mp3':
