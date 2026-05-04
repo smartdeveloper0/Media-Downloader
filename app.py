@@ -29,7 +29,8 @@ def get_info():
     ydl_opts = {
         'skip_download': True,
         'quiet': True,
-        'no_warnings': True
+        'no_warnings': True,
+        'extractor_args': {'youtube': {'client': ['android']}}
     }
     
     try:
@@ -116,7 +117,8 @@ def download_video(dl_id, original_url, format_id, ext, safe_title):
             'outtmpl': output_template,
             'quiet': True,
             'no_warnings': True,
-            'progress_hooks': [hook]
+            'progress_hooks': [hook],
+            'extractor_args': {'youtube': {'client': ['android']}}
         }
         
         if ext == 'mp3':
