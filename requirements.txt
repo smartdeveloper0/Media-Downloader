@@ -1,5 +1,0 @@
-Flask
-flask-cors
-yt-dlp
-imageio-ffmpeg
-gunicorn

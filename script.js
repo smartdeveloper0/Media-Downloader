@@ -82,9 +82,10 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             // Show overlay
             show(progressOverlay);
+            hide(cancelBtn); // Disable cancel logic in serverless
             progressText.textContent = "Connecting to Server...";
             progressBarFill.style.width = "0%";
-            progressStats.textContent = "Starting download...";
+            progressStats.textContent = "Processing... this may take a few minutes.";
 
             const res = await fetch(`${API_BASE}/start_download`, {
                 method: 'POST',
@@ -96,71 +97,32 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
             if (data.error) throw new Error(data.error);
 
-            currentPollingId = data.dl_id;
-            show(cancelBtn);
-            pollProgress(data.dl_id);
+            if (data.download_url) {
+                progressText.textContent = 'Complete! Preparing your file...';
+                progressBarFill.style.width = '100%';
+                setTimeout(() => {
+                    hide(progressOverlay);
+                    // trigger download natively from browser
+                    const a = document.createElement('a');
+                    a.href = data.download_url;
+                    a.download = '';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }, 1000);
+            }
         } catch (err) {
             hide(progressOverlay);
-            hide(cancelBtn);
-            error(err.message || 'Failed to start download');
+            error(err.message || 'Failed to start download or timed out.');
         }
     };
 
     cancelBtn.addEventListener('click', async () => {
-        if (!currentPollingId) return;
-        progressText.textContent = "Canceling...";
-        cancelBtn.disabled = true;
-        try {
-            await fetch(`${API_BASE}/cancel_download?dl_id=${encodeURIComponent(currentPollingId)}`, { method: 'POST' });
-        } catch (err) {
-            console.error(err);
-        } finally {
-            cancelBtn.disabled = false;
-        }
+        // Disabled
     });
 
     const pollProgress = async (dl_id) => {
-        if (currentPollingId !== dl_id) return; // Stop polling if id changed
-
-        try {
-            const res = await fetch(`${API_BASE}/progress?dl_id=${encodeURIComponent(dl_id)}`);
-            const data = await res.json();
-
-            if (data.error) throw new Error(data.error);
-
-            if (data.status === 'downloading') {
-                progressText.textContent = `Downloading: ${data.percent}`;
-                progressBarFill.style.width = data.percent;
-                progressStats.textContent = `Size: ${data.size} | Speed: ${data.speed}`;
-                setTimeout(() => pollProgress(dl_id), 500);
-            } else if (data.status === 'processing') {
-                progressText.textContent = `Processing Video & Audio...`;
-                progressStats.textContent = `Finalizing media format, please wait...`;
-                progressBarFill.style.width = '100%';
-                setTimeout(() => pollProgress(dl_id), 1000);
-            } else if (data.status === 'extracting' || data.status === 'starting') {
-                progressText.textContent = 'Extracting media streams...';
-                progressStats.textContent = 'Negotiating with video delivery servers...';
-                setTimeout(() => pollProgress(dl_id), 500);
-            } else if (data.status === 'completed') {
-                progressText.textContent = 'Complete! Preparing your file...';
-                setTimeout(() => {
-                    hide(progressOverlay);
-                    hide(cancelBtn);
-                    window.location.href = `${API_BASE}/serve?dl_id=${encodeURIComponent(dl_id)}`;
-                }, 1000);
-            } else if (data.status === 'canceled') {
-                hide(progressOverlay);
-                hide(cancelBtn);
-                error('Download was canceled by user.');
-            } else if (data.status === 'error') {
-                throw new Error(data.error || 'Unknown error during download');
-            }
-        } catch(err) {
-            hide(progressOverlay);
-            hide(cancelBtn);
-            error(err.message || 'Progress tracking failed');
-        }
+        // Disabled for serverless
     };
 
     const renderCard = (data) => {
