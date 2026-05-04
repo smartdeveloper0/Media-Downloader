@@ -209,6 +209,18 @@ def serve():
         
     return send_file(task['filepath'], as_attachment=True, download_name=task.get('download_name', 'download.bin'))
 
+@app.route('/')
+def serve_frontend():
+    if os.path.exists('index.html'):
+        return send_file('index.html')
+    return "Frontend not found", 404
+
+@app.route('/<path:path>')
+def serve_static(path):
+    if os.path.exists(path):
+        return send_file(path)
+    return "Not Found", 404
+
 if __name__ == '__main__':
     print("Starting PrakLoader Backend API on port 5000...")
     app.run(debug=True, port=5000)
