@@ -63,7 +63,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const response = await fetch(`${API_BASE}/info?url=${encodeURIComponent(url)}`);
-            const data = await response.json();
+            let data;
+            try {
+                data = await response.json();
+            } catch (e) {
+                throw new Error('Backend is not running or unreachable (received HTML instead of JSON).');
+            }
 
             if (!response.ok) {
                 throw new Error(data.error || 'Failed to fetch video details.');
@@ -94,7 +99,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     original_url, format_id, ext, title
                 })
             });
-            const data = await res.json();
+            let data;
+            try {
+                data = await res.json();
+            } catch (e) {
+                throw new Error('Backend is not running or unreachable.');
+            }
             if (data.error) throw new Error(data.error);
 
             if (data.download_url) {
